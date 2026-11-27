@@ -13,7 +13,7 @@
 <header class="nav"><div class="wrap"><a class="brand" href="/">Aman</a><a href="/#cont">Contul meu</a></div></header>
 <main class="wrap">
 <h1>Politica de confidențialitate</h1>
-<p class="upd">Ultima actualizare: 17 noiembrie 2026</p>
+<p class="upd">Ultima actualizare: 27 noiembrie 2026</p>
 
 <p>Pe scurt: colectez cât mai puține date, nu folosesc cookie-uri de reclamă sau statistici și nu încasez plăți pe site. Mai jos găsești detaliile, așa cum le cere Regulamentul (UE) 2016/679 (GDPR).</p>
 
@@ -35,14 +35,26 @@
 
 <p><strong>Camera de pe site</strong> (<a href="/camera.html">/camera.html</a>): imaginea camerei și culorile se procesează doar pe telefonul tău. Pozele (inclusiv cele deschise din galerie pentru editare) nu sunt trimise pe site sau altundeva; le salvezi tu în galerie. Site-ul ține minte doar ultimul stil ales, în browserul tău.</p>
 
-<h2>3. Cookie-uri și stocare în browser</h2>
-<p>Site-ul nu folosește cookie-uri de reclamă, de urmărire sau de statistici. Fonturile sunt găzduite pe site, deci nu se încarcă nimic de la Google când navighezi. În browserul tău (localStorage) se salvează doar limba aleasă și, dacă intri în cont, sesiunea de logare. Ambele sunt strict necesare pentru ce ai cerut, așa că nu este nevoie de un banner de consimțământ.</p>
+<h2 id="cookie">3. Cookie-uri și stocare în browser</h2>
+<p>Site-ul <strong>nu folosește cookie-uri</strong>: nici de reclamă, nici de urmărire, nici de statistici. Fonturile sunt găzduite pe site, deci nu se încarcă nimic de la Google când navighezi.</p>
+<p>În browserul tău (localStorage și sessionStorage) se păstrează doar date strict necesare pentru ce ai cerut tu. De aceea nu îți cer consimțământul (Legea 506/2004, art. 4 alin. 5); îți arăt doar o notificare, o singură dată. Le poți șterge oricând din setările browserului.</p>
+<div class="tbl"><table>
+<tr><th>Ce se păstrează</th><th>Unde</th><th>De ce</th></tr>
+<tr><td>Limba aleasă (<code>lang</code>)</td><td>localStorage</td><td>Să ții minte RO/EN</td></tr>
+<tr><td>Notificarea văzută (<code>aman.notice</code>)</td><td>localStorage</td><td>Să nu-ți mai arăt notificarea despre stocare</td></tr>
+<tr><td>Sesiunea de logare (<code>aman.session</code>)</td><td>localStorage</td><td>Să rămâi în cont după ce intri cu Google</td></tr>
+<tr><td>Date temporare de logare și navigare (<code>aman.pkce</code>, <code>aman.return</code>, <code>aman.buy</code>, <code>aman.openchat</code>, <code>aman.autologin</code>)</td><td>sessionStorage, se șterg la închiderea filei</td><td>Logarea sigură cu Google și revenirea la comanda sau conversația începută</td></tr>
+<tr><td>Ciorna din editorul de site-uri (<code>aman.editor.v1</code>)</td><td>localStorage</td><td>Să nu pierzi textele scrise în editor</td></tr>
+<tr><td>Ultimul stil din cameră (<code>cam.look</code>)</td><td>localStorage</td><td>Să pornească camera cu stilul ales data trecută</td></tr>
+</table></div>
+<p><strong>Site-urile făcute în editor</strong> (arhiva ZIP pe care o descarci) includ o hartă Google Maps în secțiunea Contact. Google poate seta cookie-uri pe site-ul tău când vizitatorii o încarcă; ca proprietar al acelui site, tu răspunzi de informarea vizitatorilor lui.</p>
 
 <h2>4. Cine mai primește datele</h2>
 <ul>
 <li><strong>Vercel Inc.</strong>: găzduiește site-ul și funcțiile de server.</li>
 <li><strong>Supabase</strong>: baza de date și sistemul de conturi, pe servere din Uniunea Europeană (Frankfurt).</li>
 <li><strong>Google</strong>: confirmă identitatea când alegi „Continuă cu Google”.</li>
+<li><strong>OpenStreetMap</strong>: doar în editorul de site-uri, la pasul Contact. Harta se încarcă de pe serverele lor (primesc adresa IP), iar căutarea unei adrese le trimite textul căutat.</li>
 <li><strong>Meta (Instagram)</strong>: dacă îmi scrii pe Instagram, mesajele trec prin platforma lor, conform propriei politici de confidențialitate.</li>
 </ul>
 <p>Unii dintre acești furnizori sunt companii din SUA. Transferurile se fac pe baza Cadrului UE-SUA privind protecția datelor sau a clauzelor contractuale standard aprobate de Comisia Europeană. Nu vând și nu închiriez datele nimănui.</p>
@@ -69,6 +81,7 @@
 <h2>9. Modificări</h2>
 <p>Dacă schimb ceva important, actualizez data de sus și te anunț în cont.</p>
 </main>
-<footer><div class="wrap"><span>© 2026 Costi Andrei · Iași</span><span><a href="/termeni.html">Termeni</a> · <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC · SAL</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Costi Andrei · Iași</span><span><a href="/termeni.html">Termeni</a> · <a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener">ANPC · SAL</a></span></div></footer>
+<script src="/assets/js/notice.js" defer></script>
 </body>
 </html>

@@ -139,3 +139,14 @@ Fără aceste variabile, pagina Cont spune „în curând”, iar butoanele duc 
 - **Disponibilitate**: în panou, „Locuri libere pe săptămână” (−/+ pentru următoarele 6 săptămâni; 0 = complet; „Ascunde” = nesetat).
   Pe Acasă apare o singură linie pentru săptămâna curentă, pe Prețuri toate săptămânile setate. Fără date, nu apare nimic.
   Tabelul `availability` e accesibil doar prin server (`/api/availability`).
+
+## Cookie-uri, securitate și obligații legale (verificat 27 noiembrie 2026)
+
+- **Cookie-uri:** site-ul nu setează niciun cookie. În browser rămân doar date strict necesare (tabelul complet e în Confidențialitate, secțiunea 3).
+  `assets/js/notice.js` arată o notificare informativă o singură dată (fără „Accept/Refuz”, pentru că nu există nimic de refuzat).
+  Dacă adaugi vreodată statistici, reclame sau pixeli (Google Analytics, Meta Pixel), ai nevoie de un banner de consimțământ real, cu „Refuz” la primul nivel.
+- **ANPC:** subsolul de pe Acasă are pictograma SAL de 250×50 px cu link spre platforma nouă `reclamatiisal.anpc.ro` (Ordinul ANPC 270/2026; platforma europeană SOL a fost închisă pe 20 iulie 2025).
+  Pictograma e o variantă proprie (`assets/img/anpc-sal.svg`); o poți înlocui cu imaginea oficială de pe anpc.ro, la aceeași dimensiune.
+- **Termeni:** prețul din calculator e estimativ și se confirmă în scris; formularul de retragere (OUG 34/2014) e inclus.
+- **Securitate verificată:** tabelele și fișierele nu pot fi citite sau scrise cu cheia publică; fiecare client vede doar comenzile lui;
+  înregistrarea cu email/parolă e oprită; headere de securitate active; nicio cheie secretă în istoricul git.
