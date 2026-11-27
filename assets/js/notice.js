@@ -26,6 +26,13 @@
     : 'Site-ul folosește doar stocare necesară în browser (cont, limbă, ciorne). Fără cookie-uri de reclamă sau urmărire. <a href="/confidentialitate.html#cookie">Detalii</a>') +
     '</p><button type="button">' + (en ? 'Got it' : 'Am înțeles') + '</button>';
   box.querySelector('button').addEventListener('click', function () { try { localStorage.setItem(KEY, '1'); } catch (e) {} box.remove(); });
-  function show() { d.body.appendChild(box); }
+  // în editor, deasupra barei Înapoi / Continuă (o măsurăm, pentru că are înălțimi diferite pe telefon și calculator)
+  function lift() {
+    var nx = d.getElementById('next'); if (!nx || cam) return;
+    var bar = nx.parentNode.getBoundingClientRect(); if (!bar.height) return;
+    var off = Math.max(16, Math.round(window.innerHeight - bar.top + 10));
+    box.style.bottom = 'calc(' + off + 'px + env(safe-area-inset-bottom) * 0)';
+  }
+  function show() { d.body.appendChild(box); lift(); window.addEventListener('resize', lift); }
   if (d.body) show(); else d.addEventListener('DOMContentLoaded', show);
 })();
