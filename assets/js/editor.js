@@ -18,6 +18,12 @@
   function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function T() { return ST.TEMPLATES[S.template]; }
   // Textele sunt încă cele de exemplu? (culorile, fontul și aranjarea nu contează)
+  // Ce a scris clientul rămâne; textele de exemplu ale șablonului vechi se înlocuiesc cu ale celui nou.
+  function useTpl(k) {
+    var oldS = ST.starter(S.template), newS = ST.starter(k);
+    Object.keys(newS).forEach(function (x) { if (JSON.stringify(S.data[x]) === JSON.stringify(oldS[x])) S.data[x] = newS[x]; });
+    S.template = k;
+  }
   function pristine() {
     var LOOK = ['accent', 'theme', 'font', 'corners', 'layout', 'logo', 'hero', 'gallery'];
     var strip = function (o) { var c = Object.assign({}, o); LOOK.forEach(function (k) { delete c[k]; }); return JSON.stringify(c); };
@@ -250,6 +256,7 @@
           field('instagram', 'Instagram', { ph: 'numele.tau' }) + field('email', 'Email', { type: 'email', ph: 'contact@exemplu.ro' }) +
           ((t.social || S.data.twitch || S.data.youtube || S.data.discord || S.data.tiktok) ? field('twitch', 'Twitch', { ph: 'numele canalului' }) + field('youtube', 'YouTube', { ph: '@canalul' }) + field('discord', 'Discord (codul invitației)', { ph: 'ex: abc123 din discord.gg/abc123' }) + field('tiktok', 'TikTok', { ph: '@cont' }) : '') +
           field('address', 'Adresă', { ph: 'Strada, număr, oraș' }) +
+          (['twitch', 'youtube', 'discord', 'tiktok', 'instagram'].some(function (k) { return S.data[k] && S.data[k] === t.defaults[k]; }) ? '<p class="note warn" style="margin:6px 0 10px">Conturile de rețele sunt încă cele de exemplu. Pune-le pe ale tale sau șterge-le, altfel butoanele duc la conturi străine.</p>' : '') +
           (S.data.address && S.data.address === t.defaults.address ? '<p class="note warn" style="margin:6px 0 10px">Adresa e încă cea de exemplu. Scrie adresa ta, ca să apară corect pe site.</p>' : '') +
           '<label class="f" for="locq">Locația pe hartă</label><div class="locbox"><div class="locsearch"><input type="search" id="locq" placeholder="Caută: stradă, oraș sau numele locului" value="' + esc(S.data.address || '') + '" autocomplete="off"/><button type="button" class="btn sm" id="locgo">Caută</button></div>' +
           '<div class="locmap" id="locmap" role="application" aria-label="Hartă: dă click ca să alegi locul"></div>' +
@@ -385,15 +392,14 @@
     if (t.id === 'login') return goLogin();
     if (t.id === 'dup') return duplicate();
     if (!editable() && t.closest('#body') && t.id !== 'dl' && t.id !== 'tochat' && t.id !== 'login') return;
-    if (t.dataset.cat) { S.cat = t.dataset.cat; S.catPicked = true; renderBody(); var h2 = d.querySelector('#body h2'); if (h2 && h2.scrollIntoView) h2.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.cat) {
+      S.cat = t.dataset.cat; S.catPicked = true;
+      // domeniul nou pornește direct cu primul lui șablon (textele scrise de client rămân)
+      var CK = ST.CATS.filter(function (c) { return c.id === S.cat; })[0].keys;
+      if (CK.indexOf(S.template) < 0) { useTpl(CK[0]); renderSteps(); changed(); }
+      renderBody(); var h2 = d.querySelector('#body h2'); if (h2 && h2.scrollIntoView) h2.scrollIntoView({ block: 'start' }); return; }
     if (t.id === 'cat-change') { S.catPicked = false; renderBody(); return; }
-    if (t.dataset.tpl) {
-      // Ce a scris clientul rămâne; textele de exemplu ale șablonului vechi se înlocuiesc cu ale celui nou.
-      var oldS = ST.starter(S.template), newS = ST.starter(t.dataset.tpl);
-      Object.keys(newS).forEach(function (k) { if (JSON.stringify(S.data[k]) === JSON.stringify(oldS[k])) S.data[k] = newS[k]; });
-      S.template = t.dataset.tpl;
-      renderSteps(); renderBody(); changed(); return;
-    }
+    if (t.dataset.tpl) { useTpl(t.dataset.tpl); renderSteps(); renderBody(); changed(); return; }
     if (t.id === 'surprise') return surprise(t);
     if (t.id === 'geo') return useMyLocation();
     if (t.id === 'geo-x') { S.data.geo = ''; renderBody(); changed(); return; }

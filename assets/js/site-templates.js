@@ -544,7 +544,7 @@
     if (hero) o.image = hero;
     var oh = [];
     d.hours.forEach(function (h, k) { var m = String(h).match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/); if (m) oh.push(LD_DAY[k] + ' ' + m[1].padStart(2, '0') + ':' + m[2] + '-' + m[3].padStart(2, '0') + ':' + m[4]); });
-    if (oh.length) o.openingHours = oh;
+    if (oh.length && !(TEMPLATES[tpl] && TEMPLATES[tpl].noOpen)) o.openingHours = oh;
     var pr = d.items.filter(function (i) { return i.price; }).slice(0, 10);
     if (pr.length) o.makesOffer = pr.map(function (i) { return { '@type': 'Offer', name: i.name, description: i.price }; });
     if (d.instagram) o.sameAs = ['https://www.instagram.com/' + d.instagram + '/'];
