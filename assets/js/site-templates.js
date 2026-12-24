@@ -321,7 +321,7 @@
         accent: '#ff4655', theme: 'dark',
         items: [{ name: 'Echipa principală', price: '', desc: '5 jucători, competiții naționale' }, { name: 'Echipa academy', price: '', desc: 'Jucători în formare, turnee online' }, { name: 'Recrutări', price: 'deschise', desc: 'Probă de joc și o discuție pe Discord' }],
         hours: ['19:00–22:00', '', '19:00–22:00', '', '19:00–22:00', '15:00–19:00', ''],
-        phone: '', whatsapp: '', instagram: 'nordesports', email: 'contact@exemplu.ro', address: 'Iași', twitch: 'nordesports', youtube: '', discord: 'nordesports', tiktok: 'nordesports' } },
+        phone: '', whatsapp: '', instagram: 'nordesports', email: 'contact@exemplu.ro', address: '', twitch: 'nordesports', youtube: '', discord: 'nordesports', tiktok: 'nordesports' } },
     s: { kind: 'Esports', items: 'Echipele noastre', side: 'Echipe', about: 'Despre echipă', gal: 'La turnee', steps: [['Intri pe Discord', 'Acolo se fac anunțurile și recrutările.'], ['Dai proba', 'Un meci de test și o discuție scurtă.'], ['Joci cu noi', 'Antrenamente, turnee și un loc în echipă.']], band: 'Cauți o echipă?', bandP: 'Scrie-ne pe Discord și programăm o probă.', radius: '4px', btnR: '4px' },
     ld: 'SportsTeam',
     faq: [['Cum mă înscriu în echipă?', 'Intri pe Discord, completezi formularul de recrutare și programăm o probă.'], ['Trebuie să fiu din Iași?', 'Nu, ne antrenăm online. Pentru turnee LAN ne vedem în persoană.'], ['Aveți sponsori?', 'Suntem deschiși la parteneriate. Scrie-ne pe email.']],
@@ -526,7 +526,7 @@
   ];
   function catOf(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].keys.indexOf(k) >= 0) return CATS[i].id; return CATS[0].id; }
   TEMPLATES.portfolio.me = true;
-  LIMITS.twitch = 40; LIMITS.youtube = 40; LIMITS.discord = 40; LIMITS.tiktok = 40;
+  LIMITS.twitch = 120; LIMITS.youtube = 120; LIMITS.discord = 120; LIMITS.tiktok = 120; // se poate lipi linkul întreg; păstrăm doar numele (max. 40)
   // Rețele: păstrăm doar numele contului (sau codul de invitație Discord), adresa o construim noi.
   var SOCIAL = {
     twitch: { label: 'Twitch', re: /[^A-Za-z0-9_]/g, url: function (h) { return 'https://www.twitch.tv/' + h; }, show: function (h) { return h; } },
@@ -534,7 +534,7 @@
     discord: { label: 'Discord', re: /[^A-Za-z0-9-]/g, url: function (h) { return 'https://discord.gg/' + h; }, show: function () { return 'Intră pe server'; } },
     tiktok: { label: 'TikTok', re: /[^A-Za-z0-9._]/g, url: function (h) { return 'https://www.tiktok.com/@' + h; }, show: function (h) { return '@' + h; } },
   };
-  function handle(k, v) { v = str(v, LIMITS[k]).replace(/\/+$/, ''); v = v.split('/').pop().replace(/^@/, ''); return v.replace(SOCIAL[k].re, ''); }
+  function handle(k, v) { v = str(v, 200).split(/[?#]/)[0].replace(/\/+$/, ''); v = v.split('/').pop().replace(/^@/, ''); return v.replace(SOCIAL[k].re, '').slice(0, 40); }
   function jsonld(tpl, d, name, hero) {
     var o = { '@context': 'https://schema.org', '@type': LD_TYPE[tpl] || 'LocalBusiness', name: name };
     if (d.tagline) o.description = d.tagline;
