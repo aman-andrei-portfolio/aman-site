@@ -197,6 +197,7 @@
       instagram: str(d.instagram, LIMITS.instagram).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''),
       email: /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(str(d.email, LIMITS.email)) ? str(d.email, LIMITS.email) : '',
       address: str(d.address, LIMITS.address),
+      twitch: handle('twitch', d.twitch), youtube: handle('youtube', d.youtube), discord: handle('discord', d.discord), tiktok: handle('tiktok', d.tiktok),
       mapsUrl: mapsUrl(d.mapsUrl), geo: geo(d.geo),
       items: items.map(function (i) { i = i || {}; return { name: str(i.name, LIMITS.itemName), price: str(i.price, LIMITS.itemPrice), desc: str(i.desc, LIMITS.itemDesc) }; }).filter(function (i) { return i.name; }),
       hours: DAYS.map(function (_, k) { return str(hours[k], LIMITS.hours); }),
@@ -288,6 +289,252 @@
   // Date structurate pentru Google (afacere locală): nume, adresă, telefon, program.
   var LD_TYPE = { barber: 'HairSalon', cafe: 'CafeOrCoffeeShop', salon: 'BeautySalon', portfolio: 'ProfessionalService', fitness: 'ExerciseGym', auto: 'AutoWash', clinic: 'Dentist' };
   var LD_DAY = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
+  // ---------- Categorii și șabloane noi ----------
+  // Fiecare șablon nou refolosește motorul de mai jos; „deco” alege decorul unui șablon existent.
+  // me: site la persoana întâi; social: arată câmpurile Twitch/YouTube/Discord/TikTok; noOpen: fără „Deschis acum”.
+  var H_WEEK = function (a, b, s, d) { return [a, a, a, a, b || a, s || '', d || 'Închis']; };
+  function add(k, o) {
+    TEMPLATES[k] = o.t; STYLE[k] = Object.assign({ radius: '14px', btnR: '10px', tint: false }, o.s); LD_TYPE[k] = o.ld; SUGGEST_FAQ[k] = o.faq;
+    var f = FONTS[o.t.fontKey]; o.t.font = f.css; o.t.upper = !!f.upper; o.t.italic = !!f.italic;
+  }
+  var STEPS_ME = [['Îmi scrii', 'Spune-mi pe scurt ce ai nevoie.'], ['Stabilim detaliile', 'Preț clar și termen clar, de la început.'], ['Ne apucăm', 'Te țin la curent până la final.']];
+  var STEPS_US = [['Ne contactezi', 'Pe WhatsApp, la telefon sau pe Instagram.'], ['Stabilim ora', 'Alegi momentul care îți convine.'], ['Ne ocupăm de rest', 'Fără grabă și fără surprize la preț.']];
+
+  // GAMING
+  add('streamer', {
+    t: { label: 'Streamer / creator', itemsLabel: 'Colaborări', itemsHint: 'Sponsorizări, colaborări, servicii', cta: 'Urmărește live', fontKey: 'black', deco: 'auto', me: true, social: true, noOpen: true, hoursLabel: 'Program de stream',
+      defaults: { name: 'Vlad Live', tagline: 'Stream-uri de seară, jocuri competitive și multă comunitate.',
+        about: 'Fac stream de patru ani, de cele mai multe ori jocuri competitive și uneori titluri noi abia lansate. Pe chat se vorbește civilizat, iar comunitatea se strânge pe Discord între stream-uri.',
+        accent: '#9147ff', theme: 'dark',
+        items: [{ name: 'Integrare în stream', price: 'la cerere', desc: 'Prezentare de produs, live, 3–5 minute' }, { name: 'Video dedicat', price: 'la cerere', desc: 'Clip de YouTube cu produsul tău' }, { name: 'Pachet social', price: 'la cerere', desc: 'TikTok + story-uri, o săptămână' }],
+        hours: ['19:00–23:00', '', '19:00–23:00', '', '20:00–01:00', '16:00–22:00', ''],
+        phone: '', whatsapp: '', instagram: 'vlad.live', email: 'colaborari@exemplu.ro', address: '', twitch: 'vladlive', youtube: 'vladlive', discord: 'vladlive', tiktok: 'vladlive' } },
+    s: { kind: 'Streamer', items: 'Lucrăm împreună', side: 'Colaborări', about: 'Despre mine', gal: 'Momente de pe stream', steps: [['Intri pe stream', 'Programul e mai jos, la Contact.'], ['Te alături comunității', 'Pe Discord vorbim și între stream-uri.'], ['Colaborăm', 'Pentru branduri: îmi scrii pe email.']], band: 'Ne vedem diseară pe stream.', bandP: 'Intră, salută pe chat și rămâi cât vrei.', radius: '6px', btnR: '6px' },
+    ld: 'Person',
+    faq: [['Pe ce platforme faci stream?', 'În principal pe Twitch. Clipurile ajung pe YouTube și TikTok.'], ['Cum te pot contacta pentru o colaborare?', 'Pe email. Răspund în câteva zile, cu detalii și prețuri.'], ['Există un server de Discord?', 'Da, linkul e mai jos. Regulile sunt simple: respect pentru toți.']],
+  });
+  add('esports', {
+    t: { label: 'Echipă / clan esports', itemsLabel: 'Echipe', itemsHint: 'Echipe, rezultate, recrutări', cta: 'Intră pe Discord', fontKey: 'condensed', deco: 'fitness', social: true, noOpen: true, hoursLabel: 'Antrenamente',
+      defaults: { name: 'Nord Esports', tagline: 'Echipă de esports din Iași. Jucăm să câștigăm, cu respect.',
+        about: 'Am pornit ca un grup de prieteni și am ajuns la trei echipe în competiții naționale. Ne antrenăm de patru ori pe săptămână și căutăm mereu jucători serioși.',
+        accent: '#ff4655', theme: 'dark',
+        items: [{ name: 'Echipa principală', price: '', desc: '5 jucători, competiții naționale' }, { name: 'Echipa academy', price: '', desc: 'Jucători în formare, turnee online' }, { name: 'Recrutări', price: 'deschise', desc: 'Probă de joc și o discuție pe Discord' }],
+        hours: ['19:00–22:00', '', '19:00–22:00', '', '19:00–22:00', '15:00–19:00', ''],
+        phone: '', whatsapp: '', instagram: 'nordesports', email: 'contact@exemplu.ro', address: 'Iași', twitch: 'nordesports', youtube: '', discord: 'nordesports', tiktok: 'nordesports' } },
+    s: { kind: 'Esports', items: 'Echipele noastre', side: 'Echipe', about: 'Despre echipă', gal: 'La turnee', steps: [['Intri pe Discord', 'Acolo se fac anunțurile și recrutările.'], ['Dai proba', 'Un meci de test și o discuție scurtă.'], ['Joci cu noi', 'Antrenamente, turnee și un loc în echipă.']], band: 'Cauți o echipă?', bandP: 'Scrie-ne pe Discord și programăm o probă.', radius: '4px', btnR: '4px' },
+    ld: 'SportsTeam',
+    faq: [['Cum mă înscriu în echipă?', 'Intri pe Discord, completezi formularul de recrutare și programăm o probă.'], ['Trebuie să fiu din Iași?', 'Nu, ne antrenăm online. Pentru turnee LAN ne vedem în persoană.'], ['Aveți sponsori?', 'Suntem deschiși la parteneriate. Scrie-ne pe email.']],
+  });
+  add('gamingcafe', {
+    t: { label: 'Gaming café / LAN', itemsLabel: 'Prețuri', itemsHint: 'Ore de joc, abonamente, turnee', cta: 'Rezervă un PC', fontKey: 'mono', deco: 'portfolio', social: true,
+      defaults: { name: 'Pixel Arena', tagline: 'PC-uri puternice, console și turnee în fiecare weekend.',
+        about: 'Avem 24 de PC-uri de gaming, două console și o zonă de turnee. Vii singur sau cu prietenii, rezervi locul și joci fără lag.',
+        accent: '#00e5a0', theme: 'dark',
+        items: [{ name: 'O oră pe PC', price: '12 lei', desc: 'Monitor 240 Hz, căști și periferice incluse' }, { name: 'Pachet 5 ore', price: '50 lei', desc: 'Valabil o lună' }, { name: 'Consolă (oră)', price: '20 lei', desc: 'Până la 4 jucători' }, { name: 'Turneu de weekend', price: '25 lei', desc: 'Taxă de participare, premii în ore de joc' }],
+        hours: H_WEEK('12:00–00:00', '12:00–02:00', '10:00–02:00', '10:00–00:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'pixelarena', address: 'Strada Exemplu 12, Iași', twitch: '', youtube: '', discord: 'pixelarena', tiktok: '' } },
+    s: { kind: 'Gaming café', items: 'Prețuri', side: 'Prețuri', about: 'Despre noi', gal: 'Sala', steps: [['Rezervi', 'Pe WhatsApp sau pe Discord, cu ora și numărul de locuri.'], ['Vii și joci', 'Contul tău de joc, pe PC-urile noastre.'], ['Revii la turnee', 'În fiecare weekend, cu premii.']], band: 'Strânge echipa și vino.', bandP: 'Rezervă locurile dinainte, mai ales în weekend.', radius: '4px', btnR: '4px' },
+    ld: 'EntertainmentBusiness',
+    faq: [['Trebuie să rezerv?', 'Recomandăm, mai ales seara și în weekend. Ne scrii pe WhatsApp sau pe Discord.'], ['Pot folosi contul meu de joc?', 'Da, te loghezi pe contul tău și te deconectezi la plecare.'], ['De la ce vârstă se poate juca?', 'De la 14 ani. Sub 14 ani, doar cu un părinte.']],
+  });
+  add('coach', {
+    t: { label: 'Coaching gaming', itemsLabel: 'Ședințe', itemsHint: 'Ședințe, analize, pachete', cta: 'Rezervă o ședință', fontKey: 'sans', deco: 'clinic', me: true, social: true, noOpen: true, hoursLabel: 'Disponibilitate',
+      defaults: { name: 'Coach Radu', tagline: 'Urci în rang cu un plan, nu cu mii de meciuri la întâmplare.',
+        about: 'Am jucat competitiv cinci ani și acum îi ajut pe alții să progreseze. Ne uităm împreună la meciurile tale, găsim greșelile care contează și facem un plan pe săptămână.',
+        accent: '#3b82f6', theme: 'dark',
+        items: [{ name: 'Ședință 1 la 1', price: '80 lei', desc: '60 de minute, pe Discord' }, { name: 'Analiză de meci', price: '50 lei', desc: 'Îmi trimiți replay-ul, primești notițe și un video' }, { name: 'Pachet 4 ședințe', price: '280 lei', desc: 'Plan pe o lună, cu teme între ședințe' }],
+        hours: ['17:00–22:00', '17:00–22:00', '17:00–22:00', '17:00–22:00', '17:00–22:00', '12:00–18:00', ''],
+        phone: '', whatsapp: '', instagram: 'coach.radu', email: 'coach@exemplu.ro', address: '', twitch: '', youtube: 'coachradu', discord: 'coachradu', tiktok: '' } },
+    s: { kind: 'Coaching', items: 'Ce ofer', side: 'Ședințe', about: 'Despre mine', gal: 'Rezultate', steps: [['Îmi scrii', 'Spune-mi jocul, rangul și ce vrei să îmbunătățești.'], ['Analizăm', 'Ne uităm la meciurile tale și facem un plan.'], ['Progresezi', 'Ședințe regulate și teme între ele.']], band: 'Gata să urci în rang?', bandP: 'Prima discuție e gratuită, ca să vedem dacă ne potrivim.' },
+    ld: 'Person',
+    faq: [['Pe ce joc faci coaching?', 'Scrie-mi jocul tău. Dacă nu e unul în care sunt bun, îți spun direct.'], ['Unde au loc ședințele?', 'Pe Discord, cu ecran partajat.'], ['Cât de repede văd progres?', 'De obicei după 2–3 săptămâni de lucru constant.']],
+  });
+  add('pcservice', {
+    t: { label: 'Service PC și console', itemsLabel: 'Servicii', itemsHint: 'Reparații, upgrade, PC-uri la comandă', cta: 'Cere o ofertă', fontKey: 'mono', deco: 'auto', social: false,
+      defaults: { name: 'Bit Service', tagline: 'Reparăm, curățăm și asamblăm PC-uri de gaming și console.',
+        about: 'Îți spunem ce are aparatul înainte să reparăm și cât costă. Asamblăm și PC-uri la comandă, cu piese alese pentru jocurile tale și bugetul tău.',
+        accent: '#22d3ee', theme: 'dark',
+        items: [{ name: 'Diagnoză', price: '50 lei', desc: 'Se scade din reparație' }, { name: 'Curățare și pastă termică', price: '120 lei', desc: 'PC sau consolă, temperaturi mai mici' }, { name: 'Asamblare PC la comandă', price: '200 lei', desc: 'Plus piesele, testat înainte de predare' }, { name: 'Upgrade', price: 'de la 80 lei', desc: 'Placă video, memorie, SSD' }],
+        hours: H_WEEK('10:00–19:00', '', '10:00–14:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'bitservice', address: 'Strada Exemplu 8, Iași', twitch: '', youtube: '', discord: '', tiktok: '' } },
+    s: { kind: 'Service IT', items: 'Servicii și prețuri', side: 'Cele mai cerute', about: 'Despre noi', gal: 'Din atelier', steps: STEPS_US, band: 'Aparatul nu merge cum trebuie?', bandP: 'Scrie-ne ce face și îți spunem ce putem face.', radius: '4px', btnR: '4px' },
+    ld: 'ComputerStore',
+    faq: [['Cât durează o reparație?', 'De obicei 1–3 zile. Îți spunem exact după diagnoză.'], ['Oferiți garanție?', 'Da, pentru manoperă și pentru piesele montate de noi.'], ['Pot aduce piesele mele?', 'Da, le montăm și le testăm.']],
+  });
+
+  // MÂNCARE
+  add('bakery', {
+    t: { label: 'Patiserie / cofetărie', itemsLabel: 'Produse', itemsHint: 'Prăjituri, torturi, comenzi', cta: 'Comandă un tort', fontKey: 'serif', deco: 'cafe',
+      defaults: { name: 'Cofetăria Dulce', tagline: 'Prăjituri și torturi făcute în casă, cu ingrediente adevărate.',
+        about: 'Coacem în fiecare dimineață, cu unt, ouă și ciocolată adevărată. Torturile le facem la comandă, după gustul tău.',
+        accent: '#d9777f', theme: 'light',
+        items: [{ name: 'Tort la comandă', price: 'de la 150 lei/kg', desc: 'Comandă cu 3 zile înainte' }, { name: 'Ecler', price: '12 lei', desc: 'Vanilie sau ciocolată' }, { name: 'Cozonac', price: '45 lei', desc: 'Cu nucă și cacao' }, { name: 'Platou prăjituri', price: '120 lei', desc: '24 de bucăți asortate' }],
+        hours: H_WEEK('08:00–19:00', '', '09:00–17:00', '09:00–13:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'cofetariadulce', address: 'Strada Exemplu 2, Iași' } },
+    s: { kind: 'Cofetărie', items: 'Produsele noastre', side: 'Preferatele clienților', about: 'Povestea noastră', gal: 'Din vitrină', steps: [['Alegi', 'Din vitrină sau ne spui ce tort vrei.'], ['Comanzi', 'Pe WhatsApp, cu data și numărul de persoane.'], ['Ridici', 'Proaspăt, în ziua stabilită.']], band: 'Ai o aniversare?', bandP: 'Comandă tortul cu câteva zile înainte.', tint: true },
+    ld: 'Bakery',
+    faq: [['Cu cât timp înainte comand un tort?', 'Cu cel puțin 3 zile, iar pentru nunți cu 2 săptămâni.'], ['Aveți produse fără zahăr?', 'Avem câteva, la cerere. Întreabă-ne.'], ['Faceți livrare?', 'Da, în oraș, pentru comenzi mai mari.']],
+  });
+  add('restaurant', {
+    t: { label: 'Restaurant / livrare', itemsLabel: 'Meniu', itemsHint: 'Feluri principale, pizza, deserturi', cta: 'Comandă acum', fontKey: 'black', deco: 'cafe',
+      defaults: { name: 'Trattoria Iași', tagline: 'Pizza la cuptor cu lemne și paste făcute în casă.',
+        about: 'Frământăm aluatul cu o zi înainte și coacem pizza la cuptor cu lemne. Mănânci la noi sau comanzi acasă.',
+        accent: '#e4572e', theme: 'light',
+        items: [{ name: 'Pizza Margherita', price: '35 lei', desc: 'Roșii, mozzarella, busuioc' }, { name: 'Pizza Diavola', price: '42 lei', desc: 'Salam picant, mozzarella' }, { name: 'Paste carbonara', price: '38 lei', desc: 'Guanciale, ou, pecorino' }, { name: 'Tiramisu', price: '22 lei', desc: 'Rețeta casei' }],
+        hours: H_WEEK('11:00–23:00', '11:00–00:00', '12:00–00:00', '12:00–22:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'trattoriaiasi', address: 'Strada Exemplu 15, Iași' } },
+    s: { kind: 'Restaurant', items: 'Meniu', side: 'Recomandări', about: 'Despre noi', gal: 'Din bucătărie', steps: [['Alegi din meniu', 'Sau ne întrebi ce recomandăm azi.'], ['Comanzi', 'La telefon sau pe WhatsApp.'], ['Mănânci cald', 'La noi sau acasă.']], band: 'Ți-e foame?', bandP: 'Sună-ne și îți pregătim comanda.' },
+    ld: 'Restaurant',
+    faq: [['Faceți livrare?', 'Da, în oraș. Comanda minimă e 50 de lei.'], ['Pot rezerva o masă?', 'Da, la telefon sau pe WhatsApp.'], ['Aveți opțiuni vegetariene?', 'Da, câteva pizze și paste.']],
+  });
+
+  // FRUMUSEȚE
+  add('tattoo', {
+    t: { label: 'Tatuaje / piercing', itemsLabel: 'Prețuri', itemsHint: 'Tatuaje, piercing, consultații', cta: 'Programează o consultație', fontKey: 'didone', deco: 'barber',
+      defaults: { name: 'Ink Studio', tagline: 'Tatuaje unice, desenate pentru tine.',
+        about: 'Fiecare tatuaj pornește de la o discuție și o schiță făcută special. Lucrăm steril, cu ace de unică folosință, doar pe programare.',
+        accent: '#b91c1c', theme: 'dark',
+        items: [{ name: 'Consultație și schiță', price: 'gratuit', desc: 'Discutăm ideea, mărimea și locul' }, { name: 'Tatuaj mic', price: 'de la 250 lei', desc: 'Până la 5 cm' }, { name: 'Ședință pe oră', price: '400 lei', desc: 'Pentru lucrări mari' }, { name: 'Piercing', price: 'de la 100 lei', desc: 'Bijuterie din titan inclusă' }],
+        hours: H_WEEK('12:00–20:00', '', '12:00–18:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'inkstudio', address: 'Strada Exemplu 9, Iași' } },
+    s: { kind: 'Studio de tatuaje', items: 'Prețuri', side: 'Prețuri', about: 'Despre studio', gal: 'Lucrări', steps: [['Ne scrii ideea', 'Cu poze de inspirație, mărime și loc.'], ['Facem schița', 'O ajustăm până îți place.'], ['Tatuăm', 'La data stabilită, cu îngrijire explicată.']], band: 'Ai o idee de tatuaj?', bandP: 'Trimite-ne-o și facem schița împreună.', radius: '4px', btnR: '4px' },
+    ld: 'TattooParlor',
+    faq: [['De la ce vârstă tatuați?', 'De la 18 ani, cu buletinul.'], ['Doare?', 'Depinde de zonă. Îți explicăm înainte și facem pauze.'], ['Cum îngrijesc tatuajul?', 'Primești instrucțiuni scrise și o cremă la plecare.']],
+  });
+
+  // SPORT
+  add('yoga', {
+    t: { label: 'Yoga / pilates / dans', itemsLabel: 'Clase', itemsHint: 'Clase, abonamente, cursuri', cta: 'Rezervă o clasă', fontKey: 'serif', deco: 'salon',
+      defaults: { name: 'Studio Echilibru', tagline: 'Yoga și pilates în grupuri mici, pentru orice nivel.',
+        about: 'Clasele au cel mult zece oameni, ca instructorul să vadă fiecare postură. Prima clasă e gratuită.',
+        accent: '#7c9a6d', theme: 'light',
+        items: [{ name: 'Clasă de probă', price: 'gratuit', desc: 'Prima dată la noi' }, { name: 'O clasă', price: '45 lei', desc: '60 de minute' }, { name: 'Abonament 8 clase', price: '300 lei', desc: 'Valabil o lună' }, { name: 'Ședință privată', price: '120 lei', desc: 'Unu la unu, cu program adaptat' }],
+        hours: H_WEEK('07:00–21:00', '', '09:00–13:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'studioechilibru', address: 'Strada Exemplu 4, Iași' } },
+    s: { kind: 'Studio', items: 'Clase și prețuri', side: 'Clase', about: 'Despre studio', gal: 'Studioul', steps: [['Rezervi', 'Alegi clasa și ora potrivită.'], ['Vii la probă', 'Prima clasă e gratuită.'], ['Revii', 'Cu un abonament pe ritmul tău.']], band: 'Prima clasă e gratuită.', bandP: 'Vino să vezi dacă ți se potrivește.', tint: true, radius: '26px', btnR: '999px' },
+    ld: 'SportsActivityLocation',
+    faq: [['Am nevoie de experiență?', 'Nu, avem clase pentru începători.'], ['Ce aduc?', 'Haine comode și o sticlă de apă. Saltelele sunt ale noastre.'], ['Pot anula o rezervare?', 'Da, cu cel puțin 6 ore înainte.']],
+  });
+
+  // AUTO
+  add('autoservice', {
+    t: { label: 'Service auto / ITP', itemsLabel: 'Servicii', itemsHint: 'Revizii, reparații, ITP', cta: 'Programează mașina', fontKey: 'condensed', deco: 'auto',
+      defaults: { name: 'Service Motor', tagline: 'Revizii și reparații cu prețul spus dinainte.',
+        about: 'Îți spunem ce are mașina și cât costă înainte să ne apucăm. Folosim piese de calitate și îți dăm piesele vechi, dacă le vrei.',
+        accent: '#f59e0b', theme: 'dark',
+        items: [{ name: 'Revizie completă', price: 'de la 250 lei', desc: 'Ulei, filtre, verificare generală' }, { name: 'Diagnoză computerizată', price: '80 lei', desc: 'Se scade din reparație' }, { name: 'Schimb plăcuțe frână', price: 'de la 150 lei', desc: 'Manoperă, pe axă' }, { name: 'ITP', price: '150 lei', desc: 'Autoturisme, cu programare' }],
+        hours: H_WEEK('08:00–18:00', '', '09:00–13:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'servicemotor', address: 'Șoseaua Exemplu 50, Iași' } },
+    s: { kind: 'Service auto', items: 'Servicii și prețuri', side: 'Cele mai cerute', about: 'Despre noi', gal: 'Atelierul', steps: [['Programezi', 'Ne spui ce face mașina și alegi ora.'], ['Diagnoză', 'Îți spunem ce are și cât costă.'], ['Reparăm', 'Doar ce ai aprobat, cu garanție.']], band: 'Mașina face un zgomot ciudat?', bandP: 'Adu-o la o diagnoză, înainte să se strice de tot.', radius: '4px', btnR: '4px' },
+    ld: 'AutoRepair',
+    faq: [['Oferiți garanție?', 'Da, la manoperă și la piesele montate de noi.'], ['Cât durează o revizie?', 'Câteva ore. Poți aștepta sau revii după.'], ['Lucrați cu piesele clientului?', 'Da, dar garanția e doar pentru manoperă.']],
+  });
+
+  // SĂNĂTATE
+  add('vet', {
+    t: { label: 'Cabinet veterinar / pet shop', itemsLabel: 'Servicii', itemsHint: 'Consultații, vaccinuri, toaletaj', cta: 'Programează o consultație', fontKey: 'sans', deco: 'clinic',
+      defaults: { name: 'Vet Prieten', tagline: 'Grijă pentru animalul tău, cu răbdare.',
+        about: 'Tratăm câini, pisici și animale mici. Îți explicăm diagnosticul pe înțeles și costurile înainte de orice tratament.',
+        accent: '#16a34a', theme: 'light',
+        items: [{ name: 'Consultație', price: '80 lei', desc: 'Examinare completă' }, { name: 'Vaccin', price: 'de la 60 lei', desc: 'Cu carnet de sănătate' }, { name: 'Deparazitare', price: '40 lei', desc: 'Internă și externă' }, { name: 'Toaletaj câini', price: 'de la 100 lei', desc: 'Baie, tuns, unghii' }],
+        hours: H_WEEK('09:00–19:00', '', '09:00–14:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'vetprieten', address: 'Strada Exemplu 6, Iași' } },
+    s: { kind: 'Cabinet veterinar', items: 'Servicii și prețuri', side: 'Servicii', about: 'Despre cabinet', gal: 'Pacienții noștri', steps: STEPS_US, band: 'Animalul tău nu se simte bine?', bandP: 'Sună-ne și îți găsim o oră cât mai repede.', tint: true },
+    ld: 'VeterinaryCare',
+    faq: [['Aveți urgențe?', 'În program, da. Sună înainte să vii.'], ['Ce animale tratați?', 'Câini, pisici și animale mici.'], ['Trebuie programare?', 'Recomandăm, ca să nu aștepți.']],
+  });
+  add('therapy', {
+    t: { label: 'Psiholog / terapeut', itemsLabel: 'Ședințe', itemsHint: 'Ședințe, evaluări, online', cta: 'Programează o ședință', fontKey: 'serif', deco: 'salon', me: true, noOpen: true,
+      defaults: { name: 'Ana Ionescu', tagline: 'Psihoterapie pentru adulți, la cabinet și online.',
+        about: 'Lucrez cu adulți care trec prin anxietate, perioade grele sau schimbări de viață. Ședințele sunt confidențiale și ritmul îl stabilim împreună.',
+        accent: '#6d6a9c', theme: 'light',
+        items: [{ name: 'Prima întâlnire', price: '150 lei', desc: '50 de minute, ne cunoaștem' }, { name: 'Ședință individuală', price: '200 lei', desc: '50 de minute, la cabinet sau online' }, { name: 'Ședință de cuplu', price: '280 lei', desc: '80 de minute' }],
+        hours: H_WEEK('10:00–19:00', '10:00–16:00'),
+        phone: '0740 000 000', whatsapp: '', instagram: '', email: 'contact@exemplu.ro', address: 'Strada Exemplu 11, Iași' } },
+    s: { kind: 'Cabinet de psihoterapie', items: 'Ședințe și prețuri', side: 'Ședințe', about: 'Despre mine', gal: 'Cabinetul', steps: [['Îmi scrii', 'Pe email sau la telefon, câteva rânduri.'], ['Prima întâlnire', 'Vedem dacă ne potrivim.'], ['Lucrăm împreună', 'În ritmul care ți se potrivește.']], band: 'Nu trebuie să treci singur prin asta.', bandP: 'Scrie-mi și găsim o oră.', tint: true, radius: '26px', btnR: '999px' },
+    ld: 'Psychologist',
+    faq: [['Ședințele sunt confidențiale?', 'Da, tot ce discutăm rămâne între noi.'], ['Lucrezi și online?', 'Da, prin apel video.'], ['Câte ședințe sunt necesare?', 'Depinde de fiecare. Discutăm după primele întâlniri.']],
+  });
+
+  // CREATIV
+  add('dj', {
+    t: { label: 'DJ / muzician', itemsLabel: 'Pachete', itemsHint: 'Evenimente, pachete, colaborări', cta: 'Verifică data', fontKey: 'black', deco: 'fitness', me: true, social: true, noOpen: true,
+      defaults: { name: 'DJ Mira', tagline: 'Muzică pentru nunți, petreceri și cluburi.',
+        about: 'Mixez de șapte ani la nunți, petreceri private și în cluburi. Citesc sala și pun muzica de care oamenii au nevoie în acel moment.',
+        accent: '#ec4899', theme: 'dark',
+        items: [{ name: 'Nuntă', price: 'de la 2000 lei', desc: 'Toată noaptea, sonorizare inclusă' }, { name: 'Petrecere privată', price: 'de la 1000 lei', desc: 'Până la 5 ore' }, { name: 'Club / eveniment', price: 'la cerere', desc: 'Set de 2–4 ore' }],
+        hours: ['', '', '', '', '', '', ''],
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'djmira', email: '', address: 'Iași', twitch: '', youtube: 'djmira', discord: '', tiktok: 'djmira' } },
+    s: { kind: 'DJ', items: 'Pachete', side: 'Pachete', about: 'Despre mine', gal: 'Din evenimente', steps: [['Verifici data', 'Îmi scrii data și locul evenimentului.'], ['Facem playlistul', 'Ce vrei să se audă și ce nu.'], ['Petrecem', 'Eu mă ocup de muzică, tu de distracție.']], band: 'Ai un eveniment?', bandP: 'Scrie-mi data și verific dacă sunt liber.', radius: '6px', btnR: '6px' },
+    ld: 'Person',
+    faq: [['Aduci tu sonorizarea?', 'Da, pentru nunți și petreceri. Pentru cluburi, folosesc ce e acolo.'], ['Pot cere melodii?', 'Sigur. Facem lista împreună înainte.'], ['Cât de devreme rezerv?', 'Pentru nunți, cu câteva luni înainte.']],
+  });
+
+  // CASĂ
+  add('homeservice', {
+    t: { label: 'Curățenie / meșteri', itemsLabel: 'Servicii', itemsHint: 'Curățenie, reparații, instalații', cta: 'Cere o ofertă', fontKey: 'sans', deco: 'portfolio',
+      defaults: { name: 'Casa Curată', tagline: 'Curățenie și reparații mici, la tine acasă.',
+        about: 'Venim la ora stabilită, cu produsele și uneltele noastre. Prețul îl afli înainte, după câteva poze sau o vizită scurtă.',
+        accent: '#0ea5e9', theme: 'light',
+        items: [{ name: 'Curățenie generală', price: 'de la 300 lei', desc: 'Apartament cu 2 camere' }, { name: 'Curățenie după constructor', price: 'la cerere', desc: 'În funcție de suprafață' }, { name: 'Reparații mici', price: 'de la 100 lei', desc: 'Prize, robineți, montaj mobilă' }, { name: 'Spălat canapea', price: 'de la 150 lei', desc: 'Cu aparat profesional' }],
+        hours: H_WEEK('08:00–18:00', '', '09:00–14:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'casacurata', address: 'Iași' } },
+    s: { kind: 'Servicii la domiciliu', items: 'Servicii și prețuri', side: 'Cele mai cerute', about: 'Despre noi', gal: 'Înainte și după', steps: [['Ne trimiți poze', 'Pe WhatsApp, cu ce e de făcut.'], ['Primești prețul', 'Clar, înainte să venim.'], ['Venim la tine', 'La ora stabilită, cu tot ce trebuie.']], band: 'Ai ceva de rezolvat acasă?', bandP: 'Trimite-ne câteva poze pe WhatsApp.' },
+    ld: 'HomeAndConstructionBusiness',
+    faq: [['Aduceți produsele?', 'Da, produsele și uneltele sunt ale noastre.'], ['În ce zone lucrați?', 'În oraș și în împrejurimi.'], ['Cum plătesc?', 'Cash sau prin transfer, la final.']],
+  });
+
+  // EDUCAȚIE
+  add('tutor', {
+    t: { label: 'Meditații / cursuri', itemsLabel: 'Cursuri', itemsHint: 'Meditații, cursuri, pregătire examene', cta: 'Rezervă o oră', fontKey: 'serif', deco: 'portfolio', me: true, noOpen: true,
+      defaults: { name: 'Prof. Maria Dobre', tagline: 'Meditații la matematică, de la gimnaziu la bacalaureat.',
+        about: 'Predau matematică de zece ani. Lucrăm pe lecțiile de la școală și pe subiectele de examen, în ritmul elevului.',
+        accent: '#2563eb', theme: 'light',
+        items: [{ name: 'O oră individuală', price: '80 lei', desc: 'La mine sau online' }, { name: 'Pregătire Evaluare Națională', price: '280 lei/lună', desc: 'O oră pe săptămână' }, { name: 'Pregătire bacalaureat', price: '320 lei/lună', desc: 'O oră pe săptămână, cu teste' }],
+        hours: ['15:00–20:00', '15:00–20:00', '15:00–20:00', '15:00–20:00', '15:00–19:00', '10:00–14:00', ''],
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: '', email: '', address: 'Iași' } },
+    s: { kind: 'Meditații', items: 'Cursuri și prețuri', side: 'Cursuri', about: 'Despre mine', gal: 'Materiale', steps: STEPS_ME, band: 'Vine examenul?', bandP: 'Cu cât începem mai devreme, cu atât mai bine.', tint: true },
+    ld: 'Person',
+    faq: [['Faceți și online?', 'Da, prin apel video, cu tablă virtuală.'], ['Cât durează o oră?', '60 de minute.'], ['Primesc teme?', 'Da, scurte, ca să exersezi între ore.']],
+  });
+
+  // EVENIMENTE
+  add('events', {
+    t: { label: 'Evenimente / foto-video', itemsLabel: 'Pachete', itemsHint: 'Nunți, botezuri, evenimente', cta: 'Verifică data', fontKey: 'didone', deco: 'salon',
+      defaults: { name: 'Ziua Mare', tagline: 'Organizăm evenimente și le surprindem în poze și video.',
+        about: 'Ne ocupăm de decor, fotografie și filmare, ca tu să te bucuri de zi. Lucrăm cu un număr mic de evenimente pe lună, ca fiecare să primească atenție.',
+        accent: '#a16207', theme: 'light',
+        items: [{ name: 'Pachet foto nuntă', price: 'de la 2500 lei', desc: 'Toată ziua, album inclus' }, { name: 'Foto + video', price: 'de la 4000 lei', desc: 'Film de 5 minute și poze' }, { name: 'Botez', price: 'de la 1200 lei', desc: 'Biserică și petrecere' }, { name: 'Decor eveniment', price: 'la cerere', desc: 'Flori, lumini, masă' }],
+        hours: H_WEEK('10:00–18:00'),
+        phone: '0740 000 000', whatsapp: '0740 000 000', instagram: 'ziuamare', address: 'Iași' } },
+    s: { kind: 'Evenimente', items: 'Pachete', side: 'Pachete', about: 'Despre noi', gal: 'Din evenimentele noastre', steps: [['Verifici data', 'Ne spui data, locul și numărul de invitați.'], ['Facem planul', 'Ce vrei, ce nu și bugetul.'], ['Ne ocupăm', 'Tu te bucuri de zi.']], band: 'Ai stabilit data?', bandP: 'Scrie-ne și verificăm dacă suntem liberi.', tint: true, radius: '4px', btnR: '4px' },
+    ld: 'ProfessionalService',
+    faq: [['Cu cât timp înainte rezerv?', 'Pentru nunți, de obicei cu 6–12 luni înainte.'], ['Când primim pozele?', 'În 3–4 săptămâni după eveniment.'], ['Vă deplasați în alte orașe?', 'Da, cu transportul inclus în ofertă.']],
+  });
+
+  // Categoriile din editor (cheile vechi sunt doar regrupate, nu redenumite)
+  var CATS = [
+    { id: 'gaming', label: 'Gaming', hint: 'Streameri, echipe, gaming café, coaching, service PC', keys: ['streamer', 'esports', 'gamingcafe', 'coach', 'pcservice'] },
+    { id: 'food', label: 'Mâncare și băuturi', hint: 'Cafenele, restaurante, cofetării', keys: ['cafe', 'restaurant', 'bakery'] },
+    { id: 'beauty', label: 'Frumusețe', hint: 'Frizerii, saloane, tatuaje', keys: ['barber', 'salon', 'tattoo'] },
+    { id: 'sport', label: 'Sport și mișcare', hint: 'Săli, antrenori, yoga, dans', keys: ['fitness', 'yoga'] },
+    { id: 'auto', label: 'Auto', hint: 'Detailing, service, ITP', keys: ['auto', 'autoservice'] },
+    { id: 'health', label: 'Sănătate', hint: 'Clinici, veterinari, psihologi', keys: ['clinic', 'vet', 'therapy'] },
+    { id: 'creative', label: 'Creativ și personal', hint: 'Portofolii, DJ, muzicieni, evenimente', keys: ['portfolio', 'dj', 'events'] },
+    { id: 'services', label: 'Servicii și educație', hint: 'Curățenie, meșteri, meditații', keys: ['homeservice', 'tutor'] },
+  ];
+  function catOf(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].keys.indexOf(k) >= 0) return CATS[i].id; return CATS[0].id; }
+  TEMPLATES.portfolio.me = true;
+  LIMITS.twitch = 40; LIMITS.youtube = 40; LIMITS.discord = 40; LIMITS.tiktok = 40;
+  // Rețele: păstrăm doar numele contului (sau codul de invitație Discord), adresa o construim noi.
+  var SOCIAL = {
+    twitch: { label: 'Twitch', re: /[^A-Za-z0-9_]/g, url: function (h) { return 'https://www.twitch.tv/' + h; }, show: function (h) { return h; } },
+    youtube: { label: 'YouTube', re: /[^A-Za-z0-9._-]/g, url: function (h) { return 'https://www.youtube.com/@' + h; }, show: function (h) { return '@' + h; } },
+    discord: { label: 'Discord', re: /[^A-Za-z0-9-]/g, url: function (h) { return 'https://discord.gg/' + h; }, show: function () { return 'Intră pe server'; } },
+    tiktok: { label: 'TikTok', re: /[^A-Za-z0-9._]/g, url: function (h) { return 'https://www.tiktok.com/@' + h; }, show: function (h) { return '@' + h; } },
+  };
+  function handle(k, v) { v = str(v, LIMITS[k]).replace(/\/+$/, ''); v = v.split('/').pop().replace(/^@/, ''); return v.replace(SOCIAL[k].re, ''); }
   function jsonld(tpl, d, name, hero) {
     var o = { '@context': 'https://schema.org', '@type': LD_TYPE[tpl] || 'LocalBusiness', name: name };
     if (d.tagline) o.description = d.tagline;
@@ -335,7 +582,8 @@
     var card = dark ? '#18181b' : '#ffffff';
     var fg = dark ? '#f4f4f5' : '#141416', fg2 = dark ? '#a1a1aa' : '#5b5b63', line = dark ? '#2a2a2e' : (X.tint ? mix(A, 0.86) : '#e7e7ec');
     var name = d.name || T.defaults.name, cta = d.cta || T.cta;
-    var ctaHref = d.whatsapp ? 'https://wa.me/' + wa(d.whatsapp) : d.phone ? 'tel:' + digits(d.phone) : d.instagram ? 'https://www.instagram.com/' + d.instagram + '/' : '#contact';
+    var soc = T.social ? ['twitch', 'discord', 'youtube', 'tiktok'].filter(function (k) { return d[k]; })[0] : '';
+    var ctaHref = d.whatsapp ? 'https://wa.me/' + wa(d.whatsapp) : d.phone ? 'tel:' + digits(d.phone) : soc ? SOCIAL[soc].url(d[soc]) : d.instagram ? 'https://www.instagram.com/' + d.instagram + '/' : '#contact';
     var ext = function (h) { return /^https/.test(h) ? ' target="_blank" rel="noopener"' : ''; };
     var hero = img(d.hero), logo = img(d.logo), gallery = d.gallery.map(img).filter(Boolean);
     var year = new Date().getFullYear(), town = city(d.address), hs = hoursSummary(d.hours);
@@ -354,7 +602,7 @@
       fitness: 'background:linear-gradient(115deg,transparent 62%,' + A + '1f 62% 70%,transparent 70% 74%,' + A + '14 74% 78%,transparent 78%),' + bg + ';',
       auto: 'background:radial-gradient(70% 90% at 100% 0%,' + A + '2e,transparent 60%),repeating-radial-gradient(circle at 0 0,' + (dark ? '#ffffff08' : '#00000008') + ' 0 2px,transparent 2px 6px),' + bg + ';',
       clinic: 'background:radial-gradient(50% 60% at 95% 10%,' + A + (dark ? '30' : '24') + ',transparent 70%),radial-gradient(35% 45% at 5% 95%,' + A + '18,transparent 70%),' + bg + ';',
-    }[tpl];
+    }[T.deco || tpl];
 
     var css = fontFace(fontKey, opt.fontBase == null ? 'assets/fonts/' : opt.fontBase) + ':root{--a:' + A + ';--on:' + on + ';--bg:' + bg + ';--bg2:' + bg2 + ';--card:' + card + ';--fg:' + fg + ';--fg2:' + fg2 + ';--line:' + line + '}' +
       '*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;touch-action:manipulation}a,button,summary{touch-action:manipulation}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}' +
@@ -457,15 +705,16 @@
     if (d.whatsapp) links.push('<li><a href="https://wa.me/' + esc(wa(d.whatsapp)) + '" target="_blank" rel="noopener"><span>WhatsApp</span>' + esc(d.whatsapp) + '</a></li>');
     if (d.instagram) links.push('<li><a href="https://www.instagram.com/' + esc(d.instagram) + '/" target="_blank" rel="noopener"><span>Instagram</span>@' + esc(d.instagram) + '</a></li>');
     if (d.email) links.push('<li><a href="mailto:' + esc(d.email) + '"><span>Email</span>' + esc(d.email) + '</a></li>');
+    ['twitch', 'youtube', 'discord', 'tiktok'].forEach(function (k) { if (d[k]) links.push('<li><a href="' + esc(SOCIAL[k].url(d[k])) + '" target="_blank" rel="noopener"><span>' + SOCIAL[k].label + '</span>' + esc(SOCIAL[k].show(d[k])) + '</a></li>'); });
     var mq = mapQuery(d), ml = mapLinks(d);
     var mapBlock = mq ? '<div class="mapbox">' + (opt.preview
         ? '<div class="mapph"><span class="pin" aria-hidden="true"></span></div>'
         : '<iframe src="' + esc(mapEmbed(mq)) + '" title="Hartă: ' + esc(d.address || name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>') +
       '<div class="mapinfo"><p>' + esc(d.address || 'Locația noastră') + '</p>' + (opt.preview ? '<small>Harta Google interactivă apare aici pe site-ul publicat.</small>' : '') +
       '<div class="ctas"><a class="btn" href="' + esc(ml.dir) + '" target="_blank" rel="noopener">Indicații</a><a class="btn ghost" href="' + esc(ml.open) + '" target="_blank" rel="noopener">Deschide în Google Maps</a></div></div></div>' : '';
-    var hoursT = d.hours.some(Boolean) ? '<div class="card"><h3>Program</h3><table class="hours">' + DAYS.map(function (day, k) { return '<tr><td>' + day + '</td><td>' + (d.hours[k] ? esc(d.hours[k]) : '—') + '</td></tr>'; }).join('') + '</table></div>' : '';
+    var hoursT = d.hours.some(Boolean) ? '<div class="card"><h3>' + (T.hoursLabel || 'Program') + '</h3><table class="hours">' + DAYS.map(function (day, k) { return '<tr><td>' + day + '</td><td>' + (d.hours[k] ? esc(d.hours[k]) : '—') + '</td></tr>'; }).join('') + '</table></div>' : '';
 
-    var chips = [], st = openStatus(d.hours, new Date());
+    var chips = [], st = T.noOpen ? null : openStatus(d.hours, new Date());
     if (st) chips.push('<b class="open' + (st[0] ? ' on' : '') + '" id="open-now">' + esc(st[1]) + '</b>');
     if (d.address) chips.push(esc(d.address));
     if (hs.length) chips.push(esc(hs[0]));
@@ -473,10 +722,10 @@
     var top = d.items.slice(0, 4);
     var side = top.length ? '<aside class="side"><h3>' + X.side + '</h3><ul>' + top.map(function (i) { return '<li><b>' + esc(i.name) + '</b><i></i>' + (i.price ? '<span>' + esc(i.price) + '</span>' : '') + '</li>'; }).join('') + '</ul><a class="btn" href="' + esc(ctaHref) + '"' + ext(ctaHref) + '>' + esc(cta) + '</a></aside>' : '';
 
-    var nav = (d.items.length ? '<a href="#servicii">' + T.itemsLabel + '</a>' : '') + (d.about ? '<a href="#despre">Despre</a>' : '') + (gallery.length ? '<a href="#galerie">' + (tpl === 'portfolio' ? 'Lucrări' : 'Galerie') + '</a>' : '') + (d.reviews.length ? '<a href="#recenzii">Recenzii</a>' : '') + '<a href="#contact">Contact</a>';
+    var nav = (d.items.length ? '<a href="#servicii">' + T.itemsLabel + '</a>' : '') + (d.about ? '<a href="#despre">Despre</a>' : '') + (gallery.length ? '<a href="#galerie">' + (T.me ? 'Lucrări' : 'Galerie') + '</a>' : '') + (d.reviews.length ? '<a href="#recenzii">Recenzii</a>' : '') + '<a href="#contact">Contact</a>';
     var facts = [];
     if (town) facts.push('<div><b>Unde</b><span>' + esc(town) + '</span></div>');
-    if (hs.length) facts.push('<div><b>Program</b><span>' + esc(hs[0]) + '</span></div>');
+    if (hs.length) facts.push('<div><b>' + (T.hoursLabel || 'Program') + '</b><span>' + esc(hs[0]) + '</span></div>');
 
     return '<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>' +
       '<title>' + esc(name) + (d.tagline ? ' · ' + esc(d.tagline) : '') + '</title><meta name="description" content="' + esc(d.tagline || d.about.slice(0, 150)) + '"/>' +
@@ -490,15 +739,15 @@
       (d.items.length ? '<section id="servicii"><div class="w"><div class="sh"><div><p class="eyebrow">' + T.itemsLabel + '</p><h2>' + X.items + '</h2></div>' + (hs.length ? '<p>' + esc(hs.join(' · ')) + '</p>' : '') + '</div><ul class="items">' +
         d.items.map(function (i, k) { return '<li><span class="n">' + (k < 9 ? '0' : '') + (k + 1) + '</span><b>' + esc(i.name) + '</b>' + (i.price ? '<span class="p">' + esc(i.price) + '</span>' : '<span></span>') + (i.desc ? '<small>' + esc(i.desc) + '</small>' : '') + '</li>'; }).join('') + '</ul></div></section>' : '') +
       '<section class="alt"><div class="w"><div class="sh"><div><p class="eyebrow">Cum funcționează</p><h2>Simplu, în trei pași.</h2></div></div><ol class="steps">' + X.steps.map(function (s) { return '<li><h3>' + s[0] + '</h3><p>' + s[1] + '</p></li>'; }).join('') + '</ol></div></section>' +
-      (d.about ? '<section id="despre"><div class="w about"><div><p class="eyebrow">' + X.about + '</p><h2>' + (tpl === 'portfolio' ? 'Câteva cuvinte despre mine.' : 'Cine suntem.') + '</h2>' + (d.tagline ? '<p class="quote">' + esc(d.tagline) + '</p>' : '') + '</div><div class="txt"><p>' + esc(d.about).replace(/\n/g, '</p><p>') + '</p>' + (facts.length ? '<div class="facts">' + facts.join('') + '</div>' : '') + '</div></div></section>' : '') +
+      (d.about ? '<section id="despre"><div class="w about"><div><p class="eyebrow">' + X.about + '</p><h2>' + (T.me ? 'Câteva cuvinte despre mine.' : 'Cine suntem.') + '</h2>' + (d.tagline ? '<p class="quote">' + esc(d.tagline) + '</p>' : '') + '</div><div class="txt"><p>' + esc(d.about).replace(/\n/g, '</p><p>') + '</p>' + (facts.length ? '<div class="facts">' + facts.join('') + '</div>' : '') + '</div></div></section>' : '') +
       (gallery.length ? '<section id="galerie" class="alt"><div class="w"><div class="sh"><div><p class="eyebrow">Galerie</p><h2>' + X.gal + '</h2></div>' + (d.instagram ? '<p><a href="https://www.instagram.com/' + esc(d.instagram) + '/" target="_blank" rel="noopener">Mai multe pe Instagram @' + esc(d.instagram) + ' →</a></p>' : '') + '</div><div class="gal g' + gallery.length + '">' + gallery.map(function (u) { return '<img src="' + esc(u) + '" alt="" loading="lazy"/>'; }).join('') + '</div></div></section>' : '') +
-      (d.reviews.length ? '<section id="recenzii"' + (gallery.length ? '' : ' class="alt"') + '><div class="w"><div class="sh"><div><p class="eyebrow">Recenzii</p><h2>' + (tpl === 'portfolio' ? 'Ce spun clienții mei.' : 'Ce spun clienții noștri.') + '</h2></div></div><div class="revs">' +
+      (d.reviews.length ? '<section id="recenzii"' + (gallery.length ? '' : ' class="alt"') + '><div class="w"><div class="sh"><div><p class="eyebrow">Recenzii</p><h2>' + (T.me ? 'Ce spun clienții mei.' : 'Ce spun clienții noștri.') + '</h2></div></div><div class="revs">' +
         d.reviews.map(function (r) { return '<figure class="rev"><blockquote>' + esc(r.text) + '</blockquote>' + (r.name ? '<figcaption>' + esc(r.name) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></div></section>' : '') +
       (d.faq.length ? '<section id="intrebari"><div class="w"><div class="sh"><div><p class="eyebrow">Întrebări frecvente</p><h2>Întrebări și răspunsuri.</h2></div></div><div class="faq">' +
         d.faq.map(function (f, k) { return '<details' + (k ? '' : ' open') + '><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join('') + '</div></div></section>' : '') +
       '<section><div class="w"><div class="band"><div><h2>' + X.band + '</h2><p>' + X.bandP + '</p></div><a class="btn" href="' + esc(ctaHref) + '"' + ext(ctaHref) + '>' + esc(cta) + '</a></div></div></section>' +
-      '<section id="contact" class="alt"><div class="w"><div class="sh"><div><p class="eyebrow">Contact</p><h2>' + (tpl === 'portfolio' ? 'Hai să vorbim.' : 'Ne găsești aici.') + '</h2></div></div><div class="contact">' +
-        (links.length ? '<div class="card"><h3>' + (tpl === 'portfolio' ? 'Scrie-mi' : 'Scrie-ne sau sună-ne') + '</h3><ul class="links">' + links.join('') + '</ul></div>' : '') + hoursT +
+      '<section id="contact" class="alt"><div class="w"><div class="sh"><div><p class="eyebrow">Contact</p><h2>' + (T.me ? 'Hai să vorbim.' : 'Ne găsești aici.') + '</h2></div></div><div class="contact">' +
+        (links.length ? '<div class="card"><h3>' + (T.me ? 'Scrie-mi' : 'Scrie-ne sau sună-ne') + '</h3><ul class="links">' + links.join('') + '</ul></div>' : '') + hoursT +
       '</div>' + mapBlock + '</div></section></main>' +
       '<footer><div class="w"><div><div class="disp">' + esc(name) + '</div>' + (d.tagline ? '<p>' + esc(d.tagline) + '</p>' : '') + '</div>' +
         '<div><h4>Pagini</h4><ul>' + nav.replace(/<a /g, '<li><a ').replace(/<\/a>/g, '</a></li>') + '</ul></div>' +
@@ -511,5 +760,5 @@
   }
 
   function siteFonts(tpl, data) { var d = normalize(tpl, data); return fontFiles(d.font || (TEMPLATES[tpl] || TEMPLATES.barber).fontKey); }
-  return { TEMPLATES: TEMPLATES, DAYS: DAYS, LIMITS: LIMITS, FONTS: FONTS, CORNERS: CORNERS, LAYOUTS: LAYOUTS, SUGGEST_FAQ: SUGGEST_FAQ, normalize: normalize, starter: starter, render: render, randomLook: randomLook, siteFonts: siteFonts, mapEmbed: mapEmbed, mapQuery: mapQuery, geo: geo, openStatus: openStatus };
+  return { TEMPLATES: TEMPLATES, DAYS: DAYS, LIMITS: LIMITS, FONTS: FONTS, CORNERS: CORNERS, LAYOUTS: LAYOUTS, SUGGEST_FAQ: SUGGEST_FAQ, CATS: CATS, catOf: catOf, SOCIAL: SOCIAL, normalize: normalize, starter: starter, render: render, randomLook: randomLook, siteFonts: siteFonts, mapEmbed: mapEmbed, mapQuery: mapQuery, geo: geo, openStatus: openStatus };
 });

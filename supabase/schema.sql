@@ -64,7 +64,7 @@ select public.livrari_used_bytes() as used;
 create table if not exists public.sites (
   id          uuid primary key default gen_random_uuid(),
   user_id     uuid not null references auth.users (id) on delete cascade,
-  template    text not null check (template in ('barber', 'cafe', 'salon', 'portfolio', 'fitness', 'auto', 'clinic')),
+  template    text not null check (template ~ '^[a-z0-9_]{2,30}$'),
   data        jsonb not null default '{}'::jsonb,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
@@ -109,3 +109,6 @@ create table if not exists public.availability (
 );
 alter table public.availability enable row level security;
 revoke all on public.availability from anon, authenticated;
+-- Șabloane noi în editor (categorii): numele e verificat de server (api/sites.js), aici doar forma lui.
+alter table public.sites drop constraint if exists sites_template_check;
+alter table public.sites add constraint sites_template_check check (template ~ '^[a-z0-9_]{2,30}$');

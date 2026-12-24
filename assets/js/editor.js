@@ -184,10 +184,14 @@
     var ro = S.own ? '' : '<p class="note warn">Vezi site-ul clientului ca administrator. Modificările nu se salvează.</p>';
     switch (S.step) {
       case 0:
-        h = '<h2>Alege un șablon</h2><p class="sub">Pornești de la un site deja completat. Schimbi doar ce e al tău.</p>' +
-          '<button type="button" class="surprise" id="surprise"><span class="die" aria-hidden="true">↻</span><span><b>Surprinde-mă</b><small>Un design generat la întâmplare: șablon, culori, font și aranjare. Apasă de câte ori vrei.</small></span></button>' +
+        var cat = S.cat || ST.catOf(S.template), C = ST.CATS.filter(function (c) { return c.id === cat; })[0] || ST.CATS[0];
+        h = '<h2>Alege domeniul</h2><p class="sub">Pornești de la un site deja completat pentru domeniul tău. Schimbi doar ce e al tău.</p>' +
+          (S.catPicked ? '<p class="cat-cur"><span>Domeniu: <b>' + esc(C.label) + '</b></span><button type="button" class="plain" id="cat-change">Alt domeniu</button></p>'
+            : '<ul class="cats" role="list">' + ST.CATS.map(function (c) { return '<li><button type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === C.id) + '"><b>' + esc(c.label) + '</b><small>' + esc(c.hint) + '</small><span class="n">' + c.keys.length + '</span></button></li>'; }).join('') + '</ul>') +
+          '<h3 class="cat-h">' + esc(C.label) + ': alege un punct de plecare</h3>' +
+          '<button type="button" class="surprise" id="surprise"><span class="die" aria-hidden="true">↻</span><span><b>Surprinde-mă</b><small>Un design la întâmplare din ' + esc(C.label) + ': șablon, culori, font și aranjare.</small></span></button>' +
           '<p class="lucky" id="lucky" aria-live="polite"></p><div class="tpls">' +
-          Object.keys(ST.TEMPLATES).map(function (k) {
+          C.keys.map(function (k) {
             var x = ST.TEMPLATES[k], dk = x.defaults.theme === 'dark';
             var A = x.defaults.accent, fg = dk ? '#f2f2f2' : '#151515';
             // Miniatură: același font, aceleași culori și același buton ca șablonul real.
@@ -244,6 +248,7 @@
         h = '<h2>Contact și program</h2><p class="sub">Butonul principal duce pe WhatsApp, dacă îl completezi.</p>' +
           field('phone', 'Telefon', { type: 'tel', ph: '07xx xxx xxx' }) + field('whatsapp', 'WhatsApp', { type: 'tel', ph: '07xx xxx xxx' }) +
           field('instagram', 'Instagram', { ph: 'numele.tau' }) + field('email', 'Email', { type: 'email', ph: 'contact@exemplu.ro' }) +
+          ((t.social || S.data.twitch || S.data.youtube || S.data.discord || S.data.tiktok) ? field('twitch', 'Twitch', { ph: 'numele canalului' }) + field('youtube', 'YouTube', { ph: '@canalul' }) + field('discord', 'Discord (codul invitației)', { ph: 'ex: abc123 din discord.gg/abc123' }) + field('tiktok', 'TikTok', { ph: '@cont' }) : '') +
           field('address', 'Adresă', { ph: 'Strada, număr, oraș' }) +
           (S.data.address && S.data.address === t.defaults.address ? '<p class="note warn" style="margin:6px 0 10px">Adresa e încă cea de exemplu. Scrie adresa ta, ca să apară corect pe site.</p>' : '') +
           '<label class="f" for="locq">Locația pe hartă</label><div class="locbox"><div class="locsearch"><input type="search" id="locq" placeholder="Caută: stradă, oraș sau numele locului" value="' + esc(S.data.address || '') + '" autocomplete="off"/><button type="button" class="btn sm" id="locgo">Caută</button></div>' +
@@ -252,7 +257,7 @@
           '<p class="sub" id="geost" style="font-size:13px;margin:6px 0 0">' + (S.data.geo ? 'Pin pus. Îl poți trage sau poți da click în alt loc pe hartă.' : 'Dă click pe hartă exact unde e afacerea (sau caută mai sus). Pinul se poate trage după aceea.') + '</p></div>' +
           field('mapsUrl', 'Link Google Maps (opțional)', { ph: 'https://maps.app.goo.gl/…' }) +
           '<p class="sub" style="font-size:13px;margin:4px 0 12px">În aplicația Google Maps caută-ți afacerea, apasă <b>Distribuie</b> → <b>Copiază linkul</b> și lipește-l aici. Butonul „Deschide în Google Maps” de pe site va duce exact la ea.</p>' +
-          '<label class="f">Program (lasă gol zilele în care nu vrei să apară)</label><div class="hours">' +
+          '<label class="f">' + esc(t.hoursLabel || 'Program') + ' (lasă gol zilele în care nu vrei să apară)</label><div class="hours">' +
           ST.DAYS.map(function (day, i) { return '<span>' + day + '</span><input type="text" data-h="' + i + '" maxlength="30" value="' + esc(S.data.hours[i]) + '" placeholder="ex: 09:00–18:00 sau Închis" aria-label="' + day + '"/>'; }).join('') + '</div>';
         break;
       case 5:
@@ -380,6 +385,8 @@
     if (t.id === 'login') return goLogin();
     if (t.id === 'dup') return duplicate();
     if (!editable() && t.closest('#body') && t.id !== 'dl' && t.id !== 'tochat' && t.id !== 'login') return;
+    if (t.dataset.cat) { S.cat = t.dataset.cat; S.catPicked = true; renderBody(); var h2 = d.querySelector('#body h2'); if (h2 && h2.scrollIntoView) h2.scrollIntoView({ block: 'start' }); return; }
+    if (t.id === 'cat-change') { S.catPicked = false; renderBody(); return; }
     if (t.dataset.tpl) {
       // Ce a scris clientul rămâne; textele de exemplu ale șablonului vechi se înlocuiesc cu ale celui nou.
       var oldS = ST.starter(S.template), newS = ST.starter(t.dataset.tpl);
@@ -422,8 +429,9 @@
     var fresh = pristine();
     var keepImgs = { logo: S.data.logo, hero: S.data.hero, gallery: S.data.gallery };
     if (fresh) {
-      var keys = Object.keys(ST.TEMPLATES).filter(function (k) { return k !== S.template; });
-      S.template = keys[Math.floor(Math.random() * keys.length)];
+      var pool = (ST.CATS.filter(function (c) { return c.id === (S.cat || ST.catOf(S.template)); })[0] || ST.CATS[0]).keys;
+      var keys = pool.filter(function (k) { return k !== S.template; });
+      if (keys.length) S.template = keys[Math.floor(Math.random() * keys.length)];
       S.data = Object.assign(ST.starter(S.template), keepImgs);
     }
     Object.assign(S.data, ST.randomLook(S.data));

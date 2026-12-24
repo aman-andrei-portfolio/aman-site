@@ -147,6 +147,14 @@ fieldset.lock{border:0;margin:0;padding:0;min-width:0;opacity:.55}
   .app[data-tab="preview"] .panel{display:none}
   .stage{padding:8px}
 }
+/* domeniile: rânduri simple cu linie, numărul de șabloane la dreapta */
+.cats{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--fg)}
+.cats button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer;color:var(--fg);font:inherit}
+.cats b{font-size:15px;font-weight:600}.cats small{grid-column:1;color:var(--fg-2);font-size:12.5px;line-height:1.35}.cats .n{grid-row:1/3;grid-column:2;color:var(--fg-2);font-size:13px;font-variant-numeric:tabular-nums}
+.cats button:hover b{text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px}
+.cats button[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--link);padding-left:12px}.cats button[aria-pressed="true"] b{color:var(--link)}
+.cat-h{font-size:15px;font-weight:600;margin:6px 0 12px}
+.cat-cur{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);padding:11px 2px;margin:0 0 16px;font-size:15px}.cat-cur b{color:var(--link)}
 </style>
 </head>
 <body>
@@ -169,8 +177,8 @@ fieldset.lock{border:0;margin:0;padding:0;min-width:0;opacity:.55}
 </main>
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css"/>
 <script src="/assets/vendor/leaflet/leaflet.js"></script>
-<script src="/assets/js/site-templates.js"></script>
-<script src="/assets/js/editor.js?v=2"></script>
+<script src="/assets/js/site-templates.js?v=2"></script>
+<script src="/assets/js/editor.js?v=3"></script>
 <script src="/assets/js/notice.js?v=3" defer></script>
 </body>
 </html>
