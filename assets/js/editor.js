@@ -185,7 +185,7 @@
     switch (S.step) {
       case 0:
         h = '<h2>Alege un șablon</h2><p class="sub">Pornești de la un site deja completat. Schimbi doar ce e al tău.</p>' +
-          '<button type="button" class="surprise" id="surprise"><span class="die" aria-hidden="true">🎲</span><span><b>Surprinde-mă</b><small>Un design generat la întâmplare: șablon, culori, font și aranjare. Apasă de câte ori vrei.</small></span></button>' +
+          '<button type="button" class="surprise" id="surprise"><span class="die" aria-hidden="true">↻</span><span><b>Surprinde-mă</b><small>Un design generat la întâmplare: șablon, culori, font și aranjare. Apasă de câte ori vrei.</small></span></button>' +
           '<p class="lucky" id="lucky" aria-live="polite"></p><div class="tpls">' +
           Object.keys(ST.TEMPLATES).map(function (k) {
             var x = ST.TEMPLATES[k], dk = x.defaults.theme === 'dark';
@@ -210,7 +210,7 @@
           '<label class="f">Fontul titlurilor</label><div class="opts" id="o-font">' + Object.keys(ST.FONTS).map(function (k) { var f = ST.FONTS[k], cur = S.data.font || t.fontKey; return '<button type="button" data-font="' + k + '" aria-pressed="' + (cur === k) + '" style="font-family:' + esc(f.css) + ';' + (f.upper ? 'text-transform:uppercase;' : '') + (f.italic ? 'font-style:italic;' : '') + 'font-weight:700">' + f.label + '</button>'; }).join('') + '</div>' +
           '<label class="f">Colțuri</label><div class="opts" id="o-corners">' + Object.keys(ST.CORNERS).map(function (k) { return '<button type="button" data-corners="' + k + '" aria-pressed="' + (S.data.corners === k) + '" style="border-radius:' + ST.CORNERS[k].r + '">' + ST.CORNERS[k].label + '</button>'; }).join('') + '</div>' +
           '<label class="f">Prima secțiune</label><div class="seg" id="o-layout">' + Object.keys(ST.LAYOUTS).map(function (k) { return '<button type="button" data-layout="' + k + '" aria-pressed="' + ((S.data.layout || 'split') === k) + '">' + ST.LAYOUTS[k] + '</button>'; }).join('') + '</div>' +
-          '<p><button type="button" class="shuffle" id="shuffle">🎲 Amestecă stilul (culori, font, colțuri)</button></p>';
+          '<p><button type="button" class="shuffle" id="shuffle">Amestecă stilul (culori, font, colțuri)</button></p>';
         break;
       case 2:
         if (!session) {
@@ -248,7 +248,7 @@
           (S.data.address && S.data.address === t.defaults.address ? '<p class="note warn" style="margin:6px 0 10px">Adresa e încă cea de exemplu. Scrie adresa ta, ca să apară corect pe site.</p>' : '') +
           '<label class="f" for="locq">Locația pe hartă</label><div class="locbox"><div class="locsearch"><input type="search" id="locq" placeholder="Caută: stradă, oraș sau numele locului" value="' + esc(S.data.address || '') + '" autocomplete="off"/><button type="button" class="btn sm" id="locgo">Caută</button></div>' +
           '<div class="locmap" id="locmap" role="application" aria-label="Hartă: dă click ca să alegi locul"></div>' +
-          '<div class="locbtns"><button type="button" class="btn ghost sm" id="geo">📍 Sunt acum la afacere</button>' + (S.data.geo ? '<button type="button" class="plain danger" id="geo-x">Șterge locația exactă</button>' : '') + '</div>' +
+          '<div class="locbtns"><button type="button" class="btn ghost sm" id="geo">Sunt acum la afacere</button>' + (S.data.geo ? '<button type="button" class="plain danger" id="geo-x">Șterge locația exactă</button>' : '') + '</div>' +
           '<p class="sub" id="geost" style="font-size:13px;margin:6px 0 0">' + (S.data.geo ? 'Pin pus. Îl poți trage sau poți da click în alt loc pe hartă.' : 'Dă click pe hartă exact unde e afacerea (sau caută mai sus). Pinul se poate trage după aceea.') + '</p></div>' +
           field('mapsUrl', 'Link Google Maps (opțional)', { ph: 'https://maps.app.goo.gl/…' }) +
           '<p class="sub" style="font-size:13px;margin:4px 0 12px">În aplicația Google Maps caută-ți afacerea, apasă <b>Distribuie</b> → <b>Copiază linkul</b> și lipește-l aici. Butonul „Deschide în Google Maps” de pe site va duce exact la ea.</p>' +
@@ -272,7 +272,7 @@
               '<textarea class="d" rows="2" data-l="faq" data-i="' + i + '" data-f="a" maxlength="' + L.faqA + '" placeholder="Răspunsul" aria-label="Răspuns">' + esc(f.a) + '</textarea>' +
               '<span class="ctl"><button type="button" class="plain danger" data-del-l="faq:' + i + '">Șterge</button></span></li>';
           }).join('') + '</ul><p class="row-btns">' + (fq.length < L.faq ? '<button type="button" class="btn ghost sm" data-add="faq">＋ Adaugă o întrebare</button>' : '') +
-          (fq.length < L.faq && ST.SUGGEST_FAQ[S.template] ? ' <button type="button" class="btn ghost sm" id="sugg">✨ Întrebări sugerate</button>' : '') + '</p>';
+          (fq.length < L.faq && ST.SUGGEST_FAQ[S.template] ? ' <button type="button" class="btn ghost sm" id="sugg">Întrebări sugerate</button>' : '') + '</p>';
         break;
       case 6:
         h = renderFinal();

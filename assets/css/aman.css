@@ -129,8 +129,6 @@ section.home,section:first-of-type{border-top:0}
 .faq-sec .ask{grid-column:2}
 @media(max-width:820px){.faq-sec .wrap{grid-template-columns:1fr}.faq-sec .ask{grid-column:1}}
 
-/* elemente rotunjite din restul site-ului: mai sobre (faza a doua le reface complet) */
-.badge{border-radius:2px}
 
 /* corecturi după prima privire */
 .idx li,.idx p,.also,.also .diy-line{text-align:left}
@@ -148,3 +146,70 @@ section.home,section:first-of-type{border-top:0}
 /* linkuri-bloc (carduri de contact, editor): fără subliniere pe tot textul */
 a.ccard,a.ch,a.diy,a.card,a.ct,.contact a:not(.btn):not(.more),[data-view="contact"] a:not(.more){text-decoration:none}
 a.diy{background:transparent!important;border-top:1px solid var(--rule);border-radius:0;color:var(--ink)}
+
+/* ---------- faza a doua: restul paginilor ---------- */
+.eyebrow{text-transform:none;letter-spacing:0;font-size:15px;font-weight:500}
+section>.wrap>.head{text-align:left;margin-bottom:clamp(32px,4vw,48px)}
+section>.wrap>.head .h2,.about .h2,.contact .h2{font-size:clamp(44px,6.4vw,84px);line-height:1}
+.about .h2{margin-top:0}
+
+/* Despre: valorile ca listă cu linii, poza mare fără colțuri rotunjite */
+.values{gap:0 clamp(24px,4vw,48px);border-top:1px solid var(--ink)}
+.values li{background:transparent;border-radius:0;padding:20px 0 0}
+.values b{font-family:var(--serif);font-size:24px;letter-spacing:0;line-height:1.1}
+.band figcaption{font-family:var(--serif);font-weight:700;letter-spacing:0}
+@media(max-width:760px){.values li{padding:18px 0;border-bottom:1px solid var(--rule)}}
+
+/* Prețuri: trei coloane aliniate la margine, despărțite de linii */
+.price-cards{gap:0 clamp(24px,4vw,48px);border-top:1px solid var(--ink)}
+.pc{background:transparent;padding:24px 0 0}
+.pc h2{font-size:clamp(28px,3vw,36px);letter-spacing:0}
+.pc .rows{margin-top:10px}
+.incl{color:var(--ink-2);font-size:14px}
+a.diy{padding:14px 0;margin-top:6px;border-bottom:1px solid var(--rule);font-size:15px}
+a.diy b{color:var(--accent)}
+.av-cal{background:transparent;border-radius:0;padding:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 28px}
+.av-cal li{background:transparent;border-left:1px solid var(--rule)}
+.av-cal li:first-child{border-left:0}
+.packs .sub{font-family:var(--serif);font-size:clamp(26px,3vw,36px);text-align:left;margin:0 0 20px}
+.pk{gap:0 clamp(24px,4vw,48px)}
+.pack{background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0;padding:24px 0 0}
+.pack.best{border:0;border-top:3px solid var(--accent);padding-top:22px}
+.pack h4,.subscr h4{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:0}
+.pack .badge,.badge{background:transparent;color:var(--accent);padding:0;height:auto;min-width:0;font-size:12px;letter-spacing:.04em;font-weight:600}
+.amount{font-variant-numeric:tabular-nums}
+.subscr{background:transparent;border-radius:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:24px 0;margin-top:40px}
+.trust{justify-content:flex-start}
+.trust li::before{color:var(--accent)}
+.seg{margin-left:0;margin-right:0}
+@media(max-width:860px){.price-cards{gap:0}.pc{padding-bottom:20px}.pc+.pc{border-top:1px solid var(--ink)}}
+
+/* Contact: rânduri simple, pictograme în cerneală */
+.ccards{gap:0;border-top:1px solid var(--ink)}
+.ccard{background:transparent;border-radius:0;border-bottom:1px solid var(--rule);padding:22px 0!important}
+.ccard .ico{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink);border-radius:2px}
+.ccard .ct{color:var(--ink-2)}
+.ccard .cv{font-family:var(--serif);font-size:28px;font-weight:700}
+.cphoto img,.about img,.band,.band img{border-radius:0}
+
+/* Cont, comenzi, conversație */
+.acct-card,.order,.sites{background:transparent;border:1px solid var(--rule);border-radius:2px}
+.order{border-top:2px solid var(--ink)}
+.sites li,.dl,.o-note,.chat{background:var(--paper)}
+.chk,.picked li,.msg{background:var(--paper-2)}
+.perks li::before{background-color:var(--ink)}
+.gbtn{background:#fff;border-radius:2px}
+.chat-toggle{background:transparent;border:1px solid var(--rule);color:var(--ink)}
+.chat-send{border-radius:2px}
+.msg p{border-radius:2px}
+.ba-box{border-radius:0}
+.ba-line::after{border-radius:2px}
+.ba-tag{border-radius:2px}
+.ba input,.chk input,.opts input[type=checkbox]{accent-color:var(--accent)}
+.track li.now span,.track li.now b{color:var(--accent)}
+dialog.buy h3,dialog.buy h2{font-family:var(--serif);font-weight:700;letter-spacing:0}
+.btn.danger{background:var(--accent);border-color:var(--accent)}
+.av-cal ol{gap:0}
+.av-cal li{padding:12px 16px}
+.av-cal .av-h{font-weight:600;color:var(--ink);margin:12px 0 4px}
+.chat-toggle[aria-expanded="true"]{background:var(--paper-2)}

@@ -86,7 +86,7 @@
   video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.muted = true; video.autoplay = true;
   // în pagină (invizibil, nu display:none), altfel Safari pe iPhone poate da cadre negre
   video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';
-  d.body.appendChild(video);
+  video.setAttribute("aria-hidden", "true"); d.body.appendChild(video);
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
   function initGL() {
@@ -356,7 +356,7 @@
     m.textContent = tr('Camera e făcută pentru telefon. Deschide costi1andrei.site/camera.html pe telefonul tău.', 'The camera is made for phones. Open costi1andrei.site/camera.html on your phone.');
     $('go').insertAdjacentElement('afterend', m);
   }
-  $('looks').innerHTML = LOOKS.map(function (L, i) { return '<button type="button" role="radio" data-i="' + i + '" aria-pressed="false">' + (EN ? L.en : L.ro) + '</button>'; }).join('');
+  $('looks').innerHTML = LOOKS.map(function (L, i) { return '<button type="button" data-i="' + i + '" aria-pressed="false">' + (EN ? L.en : L.ro) + '</button>'; }).join('');
   d.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
     if (t.id === 'go') return start();
