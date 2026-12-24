@@ -16,7 +16,7 @@
     '.ck p{margin:0;flex:1 1 220px;color:#f4f1ea;font-size:13px}.ck a{color:#f4f1ea;text-decoration:underline;text-underline-offset:2px;touch-action:manipulation}' +
     '.ck button{flex:none;border:0;border-radius:2px;background:#f4f1ea;color:#141310;font-weight:600;font-size:13px;font-family:inherit;padding:8px 14px;cursor:pointer;touch-action:manipulation}' +
     '.ck{bottom:calc(16px + env(safe-area-inset-bottom))}' +
-    (bar ? '@media(max-width:700px){.ck{bottom:auto;top:calc(68px + env(safe-area-inset-top))}}' : '') +
+    (bar ? '@media(max-width:700px){.ck.inflow{position:relative;left:auto;right:auto;bottom:auto;margin:10px 12px 0;max-width:none;box-shadow:none}}' : '') +
     (cam ? '.ck{bottom:auto;top:calc(64px + env(safe-area-inset-top))}' : '');
   d.head.appendChild(st);
   var box = d.createElement('div');
@@ -33,6 +33,11 @@
     var off = Math.max(16, Math.round(window.innerHeight - bar.top + 10));
     box.style.bottom = 'calc(' + off + 'px + env(safe-area-inset-bottom) * 0)';
   }
-  function show() { d.body.appendChild(box); lift(); window.addEventListener('resize', lift); }
+  // pe telefon, pe pagina principală, stă în pagină sub antet: împinge conținutul în jos, nu acoperă nimic
+  function show() {
+    var nav = d.querySelector('.nav');
+    if (bar && nav && window.matchMedia('(max-width:700px)').matches) { box.className = 'ck inflow'; nav.insertAdjacentElement('afterend', box); return; }
+    d.body.appendChild(box); lift(); window.addEventListener('resize', lift);
+  }
   if (d.body) show(); else d.addEventListener('DOMContentLoaded', show);
 })();
