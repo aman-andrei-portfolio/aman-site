@@ -16,7 +16,7 @@
     '.ck p{margin:0;flex:1 1 220px;color:#f5f5f7;font-size:13px}.ck a{color:#2997ff;text-decoration:underline;text-underline-offset:2px;touch-action:manipulation}' +
     '.ck button{flex:none;border:0;border-radius:980px;background:#f5f5f7;color:#1d1d1f;font-weight:600;font-size:13px;font-family:inherit;padding:8px 14px;cursor:pointer;touch-action:manipulation}' +
     '.ck{bottom:calc(16px + env(safe-area-inset-bottom))}' +
-    (bar ? '@media(max-width:700px){.ck{bottom:calc(78px + env(safe-area-inset-bottom))}}' : '') +
+    (bar ? '@media(max-width:700px){.ck{bottom:auto;top:calc(68px + env(safe-area-inset-top))}}' : '') +
     (cam ? '.ck{bottom:auto;top:calc(64px + env(safe-area-inset-top))}' : '');
   d.head.appendChild(st);
   var box = d.createElement('div');

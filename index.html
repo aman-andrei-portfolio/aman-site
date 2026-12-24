@@ -28,6 +28,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Costi Andrei","alternateName":"Aman","url":"https://costi1andrei.site","jobTitle":"Dezvoltator web și editor video","address":{"@type":"PostalAddress","addressLocality":"Iași","addressCountry":"RO"},"sameAs":["https://www.instagram.com/costi1andrei/"]}
 </script>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/assets/fonts/tpl/didone-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
 /* fără zoom la atingere dublă (zoomul cu două degete rămâne); câmpuri de 16px pe telefon, ca iPhone să nu mărească singur */
 html{touch-action:manipulation}
@@ -472,6 +473,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
   html.rv-on .rv.in{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="/assets/css/aman.css"/>
 </head>
 <body>
 
@@ -500,20 +502,23 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 
 <section class="home" data-view="acasa">
   <div class="wrap">
-    <header class="h-hero">
-      <p class="eyebrow">Costi Andrei · <span data-en="Iași, Romania">Iași, România</span></p>
-      <h1><span data-en="Websites, video and photo.">Site-uri, video și foto.</span><br/><span class="mute" data-en="Done right. Delivered fast.">Bine făcute. Livrate repede.</span></h1>
+    <header class="hx">
+      <p class="kicker">Costi Andrei · <span data-en="Iași, Romania">Iași, România</span></p>
+      <h1 data-en="I build websites, edit video and retouch photos.">Fac site-uri, montaj video și retuș foto.</h1>
+      <p class="hx-sub" data-en="I work alone, from the first message to the final files. Prices are fixed and listed below.">Lucrez singur, de la primul mesaj până la fișierele finale. Prețurile sunt fixe și le găsești mai jos.</p>
       <p class="av-line" id="avLine" hidden></p>
-      <div class="ctas"><button type="button" class="btn" data-need="web" data-go data-en="Start a project">Începe un proiect</button><a class="more" href="https://www.instagram.com/costi1andrei/" target="_blank" rel="noopener" data-en="Ask me on Instagram">Întreabă-mă pe Instagram</a></div>
+      <div class="ctas"><button type="button" class="btn" data-need="web" data-go data-en="Start a project">Începe un proiect</button><a class="more" href="https://www.instagram.com/costi1andrei/" target="_blank" rel="noopener" data-en="Message me on Instagram">Scrie-mi pe Instagram</a></div>
     </header>
 
-    <div class="svc">
-      <div><h2>Web</h2><p data-en="Websites that bring you clients.">Site-uri care aduc clienți.</p><p class="meta" data-en="from €85 · 3–7 days">de la 429 lei · 3–7 zile</p><button type="button" class="more" data-need="web" data-go data-en="Choose">Alege</button></div>
-      <div><h2>Video</h2><p data-en="Reels and promos with good pacing.">Reels și promo-uri cu ritm bun.</p><p class="meta" data-en="from €9 · 24–48 h">de la 45 lei · 24–48 h</p><button type="button" class="more" data-need="video" data-go data-en="Choose">Alege</button></div>
-      <div><h2 data-en="Photo">Foto</h2><p data-en="Retouch and colour, one style.">Retuș și culoare, un singur stil.</p><p class="meta" data-en="from €4 · same day">de la 19 lei · în aceeași zi</p><button type="button" class="more" data-need="foto" data-go data-en="Choose">Alege</button></div>
-    </div>
-    <a class="diy-line" href="/editor.html"><span class="new" data-en="New">Nou</span><span data-en="Build your own website in the editor. €29.">Fă-ți singur site-ul în editor. 149 lei.</span><span class="go" aria-hidden="true">›</span></a>
-    <a class="diy-line cam-line" href="/camera.html"><span class="new" data-en="Free">Gratuit</span><span data-en="Camera with professional colour looks, on your phone.">Cameră cu stiluri de culoare profesionale, pe telefon.</span><span class="go" aria-hidden="true">›</span></a>
+    <ol class="idx svc" aria-label="Servicii">
+      <li><span class="n">01</span><h2>Web</h2><p data-en="Websites that bring you clients.">Site-uri care aduc clienți.</p><span class="meta" data-en="from €85 · 3–7 days">de la 429 lei · 3–7 zile</span><button type="button" class="more" data-need="web" data-go data-en="Choose">Alege</button></li>
+      <li><span class="n">02</span><h2>Video</h2><p data-en="Reels and promos with good pacing.">Reels și promo-uri cu ritm bun.</p><span class="meta" data-en="from €9 · 24–48 h">de la 45 lei · 24–48 h</span><button type="button" class="more" data-need="video" data-go data-en="Choose">Alege</button></li>
+      <li><span class="n">03</span><h2 data-en="Photo">Foto</h2><p data-en="Retouch and colour, one style for the whole set.">Retuș și culoare, un singur stil pe tot setul.</p><span class="meta" data-en="from €4 · same day">de la 19 lei · în aceeași zi</span><button type="button" class="more" data-need="foto" data-go data-en="Choose">Alege</button></li>
+    </ol>
+    <ul class="also">
+      <li><a class="diy-line" href="/editor.html"><b data-en="Site editor">Editor de site-uri</b><span data-en="Build it yourself from 7 templates, see it live, download it for €29.">Îl faci singur din 7 șabloane, îl vezi live, îl descarci cu 149 lei.</span></a></li>
+      <li><a class="diy-line cam-line" href="/camera.html"><b data-en="Camera">Cameră</b><span data-en="Colour looks for your phone camera. Free, nothing gets uploaded.">Stiluri de culoare pentru camera telefonului. Gratuit, nu se urcă nimic.</span></a></li>
+    </ul>
 
     <div class="need" id="nevoie">
       <h2 class="h3" data-en="What do you need?">De ce ai nevoie?</h2>
@@ -555,7 +560,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 <section id="s-intrebari" class="faq-sec" data-view="acasa">
   <div class="wrap">
     <div class="head center rv">
-      <h2 class="h2" data-en="Frequent questions.">Întrebări frecvente.</h2>
+      <h2 class="h2" data-en="Questions">Întrebări</h2>
     </div>
     <div class="faq rv">
       <details>
